@@ -1,0 +1,23 @@
+{
+  "project": "enterprise-agentic-service",
+  "strict_mode": true,
+  "max_file_lines": 350,
+  "require_type_hints_on_public_funcs": true,
+  "layer_contracts": [
+    {
+      "source_prefix": "ui",
+      "forbidden_imports": ["db", "infrastructure", "secrets_manager"],
+      "reason": "UI layer must communicate through service/api contracts, never direct DB imports."
+    },
+    {
+      "source_prefix": "api",
+      "forbidden_imports": ["db.raw_sql", "infrastructure.internal"],
+      "reason": "API handlers must use governed repository interfaces, not raw SQL modules."
+    },
+    {
+      "source_prefix": "domain",
+      "forbidden_imports": ["ui", "api", "db"],
+      "reason": "Core domain logic must remain pure and isolated from I/O or presentation layers."
+    }
+  ]
+}
