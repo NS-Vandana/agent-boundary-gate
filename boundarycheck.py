@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 BoundaryCheck (agent-boundary-gate v2.0.0)
 Deterministic, zero-leakage AST repository boundary gate & agent-readiness telemetry.
@@ -141,7 +141,7 @@ def audit_repository(
         files_scanned += 1
 
         try:
-            source = py_file.read_text(encoding="utf-8")
+            source = py_file.read_text(encoding="utf-8-sig")
             line_count = len(source.splitlines())
             tree = ast.parse(source, filename=rel_path)
         except SyntaxError as exc:
@@ -331,7 +331,8 @@ def main() -> int:
     elif args.format == "agent-json":
         payload = {
             "status": "FAIL" if failed else "PASS",
-            "status": "FAIL" if failed else "PASS",`n            "violation_count": len(violations),
+            "status": "FAIL" if failed else "PASS",
+            "violation_count": len(violations),
             "telemetry": asdict(telemetry),
             "violations": [asdict(v) for v in violations],
         }
@@ -359,4 +360,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
 

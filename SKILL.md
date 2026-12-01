@@ -1,4 +1,4 @@
-﻿---
+---
 name: agent-boundary-gate
 description: Deterministic AST architectural boundary enforcer and agent-readiness telemetry gate for Python repositories.
 ---
