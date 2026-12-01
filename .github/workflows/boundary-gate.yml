@@ -1,34 +1,33 @@
-name: Agent Boundary Gate
+﻿name: Agent Boundary Gate
+
 on:
   push:
     branches: [main]
   pull_request:
-permissions:
-  contents: read
-  security-events: write
+
 jobs:
   verify-and-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Run Unit Test Suite
         run: |
-          pip install pytest
-          pytest -v
-      - name: Run AST Boundary Gate
-        id: gate
-        continue-on-error: true
+          python -m pip install pytest
+          python -m pytest -v
+
+      - name: Run AST Boundary Gate & Generate SARIF
         run: |
           python boundarycheck.py . --format sarif > boundary.sarif
           python boundarycheck.py . --format text --min-score 80
-      - name: Upload SARIF to GitHub Code Scanning
+
+      - name: Upload SARIF Report Artifact
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: actions/upload-artifact@v4
         with:
-          sarif_file: boundary.sarif
-      - name: Enforce Gate Status
-        if: steps.gate.outcome != 'success'
-        run: exit 1
+          name: boundary-sarif-report
+          path: boundary.sarif
