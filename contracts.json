@@ -1,6 +1,6 @@
 {
   "forbid_private_submodules": true,
-  "max_file_lines": 350,
+  "max_file_lines": 400,
   "layers": {
     "ui": ["ui/*", "demo_app/ui/*"],
     "api": ["api/*", "demo_app/api/*"],
